@@ -73,12 +73,12 @@
                                                 <span class="col-form-label text-bold ml-2"></span>
                                                 <div class="col-3 pkp-check">
                                                     <div class="form-check mt-2">
-                                                        <input class="form-check-input" type="radio" name="type" id="typeRetail" value="{{ \App\Utilities\Constant::SALES_ORDER_TYPE_RETAIL }}" tabindex="7" required>
-                                                        <label class="form-check-label text-bold text-dark" for="typeRetail">Eceran</label>
+                                                        <input class="form-check-input" type="radio" name="type" id="typeRetail" value="{{ \App\Utilities\Constant::SALES_ORDER_TYPE_CASH }}" tabindex="7" required>
+                                                        <label class="form-check-label text-bold text-dark" for="typeRetail">Cash</label>
                                                     </div>
                                                     <div class="form-check">
-                                                        <input class="form-check-input" type="radio" name="type" id="typeWholesale" value="{{ \App\Utilities\Constant::SALES_ORDER_TYPE_WHOLESALE }}" tabindex="7">
-                                                        <label class="form-check-label text-bold text-dark" for="typeWholesale">Grosir</label>
+                                                        <input class="form-check-input" type="radio" name="type" id="typeWholesale" value="{{ \App\Utilities\Constant::SALES_ORDER_TYPE_TRANSFER }}" tabindex="7">
+                                                        <label class="form-check-label text-bold text-dark" for="typeWholesale">Transfer</label>
                                                     </div>
                                                 </div>
                                             </div>

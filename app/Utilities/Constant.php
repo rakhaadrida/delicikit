@@ -89,11 +89,11 @@ class Constant
         self::SALES_ORDER_DELIVERY_STATUS_COMPLETED => 'Completed',
     ];
 
-    const SALES_ORDER_TYPE_RETAIL = 'RETAIL';
-    const SALES_ORDER_TYPE_WHOLESALE = 'WHOLESALE';
+    const SALES_ORDER_TYPE_CASH = 'CASH';
+    const SALES_ORDER_TYPE_TRANSFER = 'TRANSFER';
     const SALES_ORDER_TYPE_LABELS = [
-        self::SALES_ORDER_TYPE_RETAIL => 'Eceran',
-        self::SALES_ORDER_TYPE_WHOLESALE => 'Grosir',
+        self::SALES_ORDER_TYPE_CASH => 'Cash',
+        self::SALES_ORDER_TYPE_TRANSFER => 'Transfer',
     ];
 
     const DELIVERY_ORDER_STATUS_ACTIVE = 'ACTIVE';

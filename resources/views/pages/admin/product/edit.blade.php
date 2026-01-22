@@ -74,21 +74,18 @@
                                         <label class="col-form-label product-check-label ml-4" for="remember">Apakah produk ini memiliki konversi unit?</label>
                                     </div>
                                 </div>
-                                <div id="conversionSection" @if(empty($product->productConversions)) hidden @endif>
-                                    @foreach($product->productConversions as $conversion)
+                                <div id="conversionSection" @if($product->productConversions->isEmpty()) hidden @endif>
+                                    @if($product->productConversions->isEmpty())
                                         <div class="form-group row">
                                             <label for="unitConversion" class="col-2 col-form-label text-bold text-right">Konversi Unit</label>
                                             <span class="col-form-label text-bold">:</span>
                                             <div class="col-3">
                                                 <select class="selectpicker custom-select-picker" name="unit_conversion_id" id="unitConversion" data-live-search="true">
-                                                    @foreach($units as $unit)
-                                                        <option value="{{ $unit->id }}" data-tokens="{{ $unit->name }}" @if($conversion->unit_id == $unit->id) selected @elseif($product->unit_id == $unit->id) hidden @endif>{{ $unit->name }}</option>
-                                                    @endforeach
                                                 </select>
                                                 @error('unit_conversion_id')
                                                 <span class="invalid-feedback" role="alert">
-                                                    <strong>{{ $message }}</strong>
-                                                </span>
+                                                <strong>{{ $message }}</strong>
+                                            </span>
                                                 @enderror
                                             </div>
                                         </div>
@@ -96,11 +93,38 @@
                                             <label for="quantity" class="col-2 col-form-label text-bold text-right">Qty</label>
                                             <span class="col-form-label text-bold">:</span>
                                             <div class="col-2">
-                                                <input type="number" min="1" class="form-control col-form-label-sm" name="quantity" id="quantity" value="{{ $conversion->quantity }}">
+                                                <input type="number" min="1" class="form-control col-form-label-sm" name="quantity" id="quantity" value="{{ old('quantity') }}">
                                             </div>
-                                            <span class="col-form-label text-bold" id="primaryUnit">{{ $product->unit->name }}</span>
+                                            <span class="col-form-label text-bold" id="primaryUnit"></span>
                                         </div>
-                                    @endforeach
+                                    @else
+                                        @foreach($product->productConversions as $conversion)
+                                            <div class="form-group row">
+                                                <label for="unitConversion" class="col-2 col-form-label text-bold text-right">Konversi Unit</label>
+                                                <span class="col-form-label text-bold">:</span>
+                                                <div class="col-3">
+                                                    <select class="selectpicker custom-select-picker" name="unit_conversion_id" id="unitConversion" data-live-search="true">
+                                                        @foreach($units as $unit)
+                                                            <option value="{{ $unit->id }}" data-tokens="{{ $unit->name }}" @if($conversion->unit_id == $unit->id) selected @elseif($product->unit_id == $unit->id) hidden @endif>{{ $unit->name }}</option>
+                                                        @endforeach
+                                                    </select>
+                                                    @error('unit_conversion_id')
+                                                    <span class="invalid-feedback" role="alert">
+                                                        <strong>{{ $message }}</strong>
+                                                    </span>
+                                                    @enderror
+                                                </div>
+                                            </div>
+                                            <div class="form-group row">
+                                                <label for="quantity" class="col-2 col-form-label text-bold text-right">Qty</label>
+                                                <span class="col-form-label text-bold">:</span>
+                                                <div class="col-2">
+                                                    <input type="number" min="1" class="form-control col-form-label-sm" name="quantity" id="quantity" value="{{ $conversion->quantity }}">
+                                                </div>
+                                                <span class="col-form-label text-bold" id="primaryUnit">{{ $product->unit->name }}</span>
+                                            </div>
+                                        @endforeach
+                                    @endif
                                 </div>
                                 <hr>
                                 @if(!empty($prices) && $prices->count() > 0)
