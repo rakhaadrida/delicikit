@@ -835,7 +835,7 @@
                 let grandTotal = document.getElementById('grandTotal');
                 let paymentAmount = document.getElementById('paymentAmount');
 
-                let taxValue = (subtotalAmount * 0.1).toFixed(0);
+                let taxValue = 0;
 
                 taxAmount.value = thousandSeparator(taxValue);
                 grandTotal.value = thousandSeparator(subtotalAmount + numberFormat(taxAmount.value));

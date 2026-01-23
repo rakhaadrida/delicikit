@@ -17,14 +17,14 @@ class PriceSeeder extends Seeder
                 'type' => Constant::PRICE_TYPE_GENERAL
             ],
             [
-                'name' => 'Harga Grosir',
+                'name' => 'Harga Offline',
                 'code' => 'HG',
-                'type' => Constant::PRICE_TYPE_WHOLESALE
+                'type' => Constant::PRICE_TYPE_OFFLINE
             ],
             [
-                'name' => 'Harga Eceran',
+                'name' => 'Harga Online',
                 'code' => 'HE',
-                'type' => Constant::PRICE_TYPE_RETAIL
+                'type' => Constant::PRICE_TYPE_ONLINE
             ],
         ];
 

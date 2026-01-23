@@ -36,17 +36,17 @@ class Constant
     ];
 
     const PRICE_TYPE_GENERAL = 'GENERAL';
-    const PRICE_TYPE_RETAIL = 'RETAIL';
-    const PRICE_TYPE_WHOLESALE = 'WHOLESALE';
+    const PRICE_TYPE_OFFLINE = 'OFFLINE';
+    const PRICE_TYPE_ONLINE = 'ONLINE';
     const PRICE_TYPES = [
         self::PRICE_TYPE_GENERAL,
-        self::PRICE_TYPE_RETAIL,
-        self::PRICE_TYPE_WHOLESALE,
+        self::PRICE_TYPE_OFFLINE,
+        self::PRICE_TYPE_ONLINE,
     ];
     const PRICE_TYPE_LABELS = [
         self::PRICE_TYPE_GENERAL => 'Umum',
-        self::PRICE_TYPE_RETAIL => 'Eceran',
-        self::PRICE_TYPE_WHOLESALE => 'Grosir'
+        self::PRICE_TYPE_OFFLINE => 'Offline',
+        self::PRICE_TYPE_ONLINE => 'Online'
     ];
 
     const PLAN_ORDER_STATUS_ACTIVE = 'ACTIVE';

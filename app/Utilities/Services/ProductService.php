@@ -234,10 +234,10 @@ class ProductService
 
         if($productStockLog) {
             foreach ($product->productPrices as $price) {
-                if($price->pricing->type == Constant::PRICE_TYPE_WHOLESALE) {
-                    $productStockLog->wholesale_price = $price->price;
-                } else if($price->pricing->type == Constant::PRICE_TYPE_RETAIL) {
-                    $productStockLog->retail_price = $price->price;
+                if($price->pricing->type == Constant::PRICE_TYPE_ONLINE) {
+                    $productStockLog->online_price = $price->price;
+                } else if($price->pricing->type == Constant::PRICE_TYPE_OFFLINE) {
+                    $productStockLog->offline_price = $price->price;
                 }
             }
 
@@ -368,20 +368,20 @@ class ProductService
             ->get();
     }
 
-    public static function findWholesaleAndRetailPrice($productId): array {
+    public static function findOfflineAndOnlinePrice($productId): array {
         $prices = static::findProductPrices([$productId]);
 
-        $wholesalePrice = null;
-        $retailPrice = null;
+        $offlinePrice = null;
+        $onlinePrice = null;
 
         foreach($prices as $price) {
-            if($price->pricing->type == Constant::PRICE_TYPE_WHOLESALE) {
-                $wholesalePrice = $price->price;
-            } else if($price->pricing->type == Constant::PRICE_TYPE_RETAIL) {
-                $retailPrice = $price->price;
+            if($price->pricing->type == Constant::PRICE_TYPE_OFFLINE) {
+                $offlinePrice = $price->price;
+            } else if($price->pricing->type == Constant::PRICE_TYPE_ONLINE) {
+                $onlinePrice = $price->price;
             }
         }
 
-        return [$wholesalePrice, $retailPrice];
+        return [$offlinePrice, $onlinePrice];
     }
 }

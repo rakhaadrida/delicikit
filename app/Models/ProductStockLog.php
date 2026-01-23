@@ -23,8 +23,8 @@ class ProductStockLog extends Model
         'quantity',
         'final_amount',
         'price',
-        'wholesale_price',
-        'retail_price',
+        'offline_price',
+        'online_price',
         'user_id',
     ];
 

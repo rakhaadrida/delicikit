@@ -14,6 +14,7 @@ use App\Models\ProductPrice;
 use App\Models\ProductStock;
 use App\Models\Unit;
 use App\Models\Warehouse;
+use App\Utilities\Constant;
 use App\Utilities\Services\GoodsReceiptService;
 use App\Utilities\Services\ProductService;
 use App\Utilities\Services\ProductStockService;
@@ -346,7 +347,9 @@ class ProductController extends Controller
             )
             ->join('units', 'products.unit_id', '=', 'units.id')
             ->leftJoin('product_prices', 'product_prices.product_id', 'products.id')
+            ->leftJoin('prices', 'product_prices.price_id', 'prices.id')
             ->where('products.id', $filter->product_id)
+            ->where('prices.type', Constant::PRICE_TYPE_OFFLINE)
             ->orderBy('product_prices.created_at')
             ->first();
 
@@ -369,15 +372,6 @@ class ProductController extends Controller
             ->where('product_prices.product_id', $filter->product_id)
             ->get()
             ->toArray();
-
-        if($filter->is_sales_order) {
-            $latestGoodsReceipt = GoodsReceiptService::getLatestGoodsReceiptByProductId($product->id);
-
-            if($latestGoodsReceipt) {
-                $latestGoodsReceiptItem = $latestGoodsReceipt->goodsReceiptItems->firstWhere('product_id', $product->id);
-                $costPrice = $latestGoodsReceiptItem ? $latestGoodsReceiptItem->cost_price : 0;
-            }
-        }
 
         return response()->json([
             'data' => $product,

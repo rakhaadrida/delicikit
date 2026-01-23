@@ -7,6 +7,7 @@ use App\Models\Product;
 use App\Models\ProductPrice;
 use App\Models\ProductStock;
 use App\Models\SalesOrderItem;
+use App\Utilities\Constant;
 use Carbon\Carbon;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
@@ -211,6 +212,9 @@ class ReportService
         $products = Product::query()
             ->select('products.id', 'products.name', 'products.category_id', 'product_prices.price')
             ->leftJoin('product_prices', 'product_prices.product_id', 'products.id')
+            ->join('prices', 'prices.id', 'product_prices.price_id')
+            ->where('prices.type', Constant::PRICE_TYPE_OFFLINE)
+            ->whereNull('product_prices.deleted_at')
             ->orderBy('product_prices.created_at')
             ->get()
             ->groupBy('id');

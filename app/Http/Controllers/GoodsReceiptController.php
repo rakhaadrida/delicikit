@@ -167,9 +167,9 @@ class GoodsReceiptController extends Controller
                         'total' => $total
                     ]);
 
-                    ProductService::updateProductPrice($productId, $price);
+                    ProductService::updateProductPrice($productId, $price / $actualQuantity);
 
-                    [$wholesalePrice, $retailPrice] = ProductService::findWholesaleAndRetailPrice($productId);
+                    [$offlinePrice, $onlinePrice] = ProductService::findOfflineAndOnlinePrice($productId);
 
                     $productStock = ProductService::getProductStockQuery(
                         $productId,
@@ -187,13 +187,13 @@ class GoodsReceiptController extends Controller
                         $goodsReceipt->branch_id,
                         $total,
                         $price,
-                        $wholesalePrice ?? $price,
-                        $retailPrice ?? $price,
+                        $offlinePrice ?? $price,
+                        $onlinePrice ?? $price,
                     );
                 }
             }
 
-            $taxAmount = $subtotal * (10 / 100);
+            $taxAmount = 0;
             $grandTotal = $subtotal + $taxAmount;
             $outstandingAmount = $grandTotal - $goodsReceipt->payment_amount;
 

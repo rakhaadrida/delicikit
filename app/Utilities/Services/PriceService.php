@@ -14,27 +14,27 @@ class PriceService
             ->first();
     }
 
-    public static function getRetailPrice() {
+    public static function getOfflinePrice() {
         return Price::query()
-            ->where('type', Constant::PRICE_TYPE_RETAIL)
+            ->where('type', Constant::PRICE_TYPE_OFFLINE)
             ->first();
     }
 
-    public static function getWholesalePrice() {
+    public static function getOnlinePrice() {
         return Price::query()
-            ->where('type', Constant::PRICE_TYPE_WHOLESALE)
+            ->where('type', Constant::PRICE_TYPE_ONLINE)
             ->first();
     }
 
     public static function updateExistingPrice($type) {
-        if($type == Constant::PRICE_TYPE_RETAIL) {
-            $retailPrice = static::getRetailPrice();
-            $retailPrice?->update([
+        if($type == Constant::PRICE_TYPE_OFFLINE) {
+            $offlinePrice = static::getOfflinePrice();
+            $offlinePrice?->update([
                 'type' => Constant::PRICE_TYPE_GENERAL
             ]);
-        } else if($type == Constant::PRICE_TYPE_WHOLESALE) {
-            $wholesalePrice = static::getWholesalePrice();
-            $wholesalePrice?->update([
+        } else if($type == Constant::PRICE_TYPE_ONLINE) {
+            $onlinePrice = static::getOnlinePrice();
+            $onlinePrice?->update([
                 'type' => Constant::PRICE_TYPE_GENERAL
             ]);
         }

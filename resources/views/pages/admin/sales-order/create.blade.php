@@ -58,11 +58,11 @@
                                                 <span class="col-form-label text-bold ml-2"></span>
                                                 <div class="col-3 pkp-check">
                                                     <div class="form-check mt-2">
-                                                        <input class="form-check-input" type="radio" name="is_taxable" id="isTaxableYes" value="1" tabindex="7" checked>
+                                                        <input class="form-check-input" type="radio" name="is_taxable" id="isTaxableYes" value="1" tabindex="7">
                                                         <label class="form-check-label text-bold text-dark" for="isTaxableYes">Ya</label>
                                                     </div>
                                                     <div class="form-check">
-                                                        <input class="form-check-input" type="radio" name="is_taxable" id="isTaxableNo" value="0" tabindex="7">
+                                                        <input class="form-check-input" type="radio" name="is_taxable" id="isTaxableNo" value="0" tabindex="7" checked>
                                                         <label class="form-check-label text-bold text-dark" for="isTaxableNo">Tidak</label>
                                                     </div>
                                                 </div>
@@ -73,7 +73,7 @@
                                                 <span class="col-form-label text-bold ml-2"></span>
                                                 <div class="col-3 pkp-check">
                                                     <div class="form-check mt-2">
-                                                        <input class="form-check-input" type="radio" name="type" id="typeRetail" value="{{ \App\Utilities\Constant::SALES_ORDER_TYPE_CASH }}" tabindex="7" required>
+                                                        <input class="form-check-input" type="radio" name="type" id="typeRetail" value="{{ \App\Utilities\Constant::SALES_ORDER_TYPE_CASH }}" tabindex="7" checked required>
                                                         <label class="form-check-label text-bold text-dark" for="typeRetail">Cash</label>
                                                     </div>
                                                     <div class="form-check">
@@ -156,7 +156,7 @@
                                     </div>
                                 </div>
                                 <hr>
-                                <div id="itemContent" hidden>
+                                <div id="itemContent">
                                     <span class="float-right mb-3 mr-2" id="addRow"><a href="#" class="text-primary text-bold">
                                         Tambah Baris <i class="fas fa-plus fa-lg ml-2" aria-hidden="true"></i></a>
                                     </span>
@@ -459,7 +459,7 @@
             });
 
             customer.on('shown.bs.select', function () {
-                let searchBox = $('.bs-searchbox input');
+                let searchBox = $('#customer .bs-searchbox input');
 
                 searchBox.off('keydown').on('keydown', function (e) {
                     if (e.key === 'Enter' || e.key === 'Tab') {
@@ -532,13 +532,6 @@
 
             $('input[name="is_taxable"]').change(function() {
                 calculateTax((numberFormat(subtotal.value)));
-            });
-
-            $('input[name="type"]').change(function() {
-                $('#itemContent').removeAttr('hidden');
-
-                let salesOrderType = $(this).val();
-                changePriceType(salesOrderType);
             });
 
             table.on('keydown', 'td', function (e) {
@@ -700,14 +693,14 @@
 
             table.on('change', 'select[name="product_id[]"]', function () {
                 const index = $(this).closest('tr').index();
-                let salesOrderType = $('input[name="type"]:checked').val();
+                let salesOrderType = (branch.find(':selected').text()).toUpperCase();
 
                 displayPrice(this.value, index, salesOrderType, false);
             });
 
             table.on('change', 'select[name="product_name[]"]', function () {
                 const index = $(this).closest('tr').index();
-                let salesOrderType = $('input[name="type"]:checked').val();
+                let salesOrderType = (branch.find(':selected').text()).toUpperCase();
 
                 displayPrice(this.value, index, salesOrderType, true);
             });
@@ -906,33 +899,6 @@
                         $('#outstandingAmount').val(data.outstanding_amount);
                     },
                 })
-            }
-
-            function changePriceType(salesOrderType) {
-                let prices = $('select[name="price_type[]"]');
-
-                $.each(prices, function(index, data) {
-                    let price = $(`#price-${index}`);
-                    let priceTypes = $(`#priceType-${index} option`);
-                    let hasPriceType = 0;
-
-                    $.each(priceTypes, function(key, item) {
-                        let priceType = $(this).data('type');
-
-                        if(priceType === salesOrderType) {
-                            $(`#priceType-${index}`).selectpicker('val', $(this).val());
-                            price.val(thousandSeparator($(this).data('foo')));
-                            hasPriceType = 1;
-                        }
-                    });
-
-                    if(!hasPriceType && priceTypes.length > 0) {
-                        let firstType = $(priceTypes[0]);
-
-                        $(`#priceType-${index}`).selectpicker('val', firstType.val());
-                        price.val(thousandSeparator(firstType.data('foo')));
-                    }
-                });
             }
 
             function displayPrice(productId, index, salesOrderType, isProductName) {
